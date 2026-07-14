@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Audit</title>
+  <style>
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f6f8fb; }
+    header, section { max-width: 980px; margin: 0 auto; padding: 48px 24px; }
+    header { min-height: 58vh; display: grid; align-content: center; }
+    h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1; margin: 0 0 18px; }
+    h2 { font-size: 28px; margin-top: 0; }
+    p, li { font-size: 18px; line-height: 1.6; }
+    .score { display: inline-block; padding: 18px 24px; border: 1px solid #d9e1ef; background: #fff; border-radius: 8px; font-weight: 800; font-size: 42px; color: #b91c1c; }
+    pre { overflow: auto; background: #101827; color: #f8fafc; padding: 18px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e6ebf3; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vibe Audit</h1>
+    <p>You vibe-coded it. Audit it before the internet does.</p>
+    <p class="score">41/100 F</p>
+  </header>
+  <section>
+    <h2>Problem</h2>
+    <p>AI-generated apps often ship straight to production with client-side secrets, missing headers, open data rules, and exposed source maps. Public research and launch conversations point to rising vulnerability volume in AI-generated code; builders need a URL-first check before sharing a link.</p>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Crawl same-origin unauthenticated pages up to the configured cap.</li>
+      <li>Download JavaScript bundles and same-origin assets.</li>
+      <li>Run deployed-app checks for secrets, RLS signals, headers, CORS, source maps, redirects, and error leakage.</li>
+      <li>Write JSON, HTML, an SVG badge, and an agent-ready remediation plan.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Terminal findings</h2>
+    <pre>vibe-audit 0.1.0  scanning https://myapp.example (crawl cap 25)
+  ✖ secrets/js-bundle        Stripe live key in /assets/index-4f2.js         [critical]
+  ✖ db/supabase-rls          Table `profiles` readable anon                  [critical]
+  ⚠ headers/csp              No Content-Security-Policy                       [medium]
+  ⚠ config/sourcemap         Source map exposed: /assets/index-4f2.js.map    [low]
+Score: 41/100 (F)   3 categories failing</pre>
+  </section>
+  <section>
+    <h2>Fix loop</h2>
+    <p>`vibe-audit fix --report vibe-audit-report.json` writes `AGENTS-fix-plan.md` with one remediation task per finding. Run Claude Code, Codex, or Cursor against the plan, then re-scan.</p>
+  </section>
+  <section>
+    <h2>CI setup</h2>
+    <pre>vibe-audit scan "$URL" --fail-under 70</pre>
+  </section>
+  <section>
+    <h2>Comparison</h2>
+    <table>
+      <tr><th>Tool</th><th>URL-first</th><th>Open-source</th><th>Fix plan</th><th>CI</th></tr>
+      <tr><td>Vibe Audit</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>vibe-audit by ApacheWang</td><td>no</td><td>yes</td><td>no</td><td>no</td></tr>
+      <tr><td>VibeScan</td><td>no</td><td>yes</td><td>no</td><td>partial</td></tr>
+      <tr><td>Vibecheck</td><td>no</td><td>yes</td><td>no</td><td>no</td></tr>
+      <tr><td>Vibe App Scanner</td><td>yes</td><td>no</td><td>no</td><td>hosted</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <p>Does it log telemetry? No. Does it pentest authenticated flows? Not in v1. Does it need repo access? No for URL scans; source mode is optional.</p>
+  </section>
+</body>
+</html>
