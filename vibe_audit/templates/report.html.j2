@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Audit Report</title>
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; margin: 0; color: #172033; background: #f5f7fb; }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+    header { background: #ffffff; border: 1px solid #d9e1ef; border-radius: 8px; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    .score { font-size: 56px; font-weight: 800; color: {% if report.score >= 90 %}#15803d{% elif report.score >= 70 %}#b45309{% else %}#b91c1c{% endif %}; }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; background: #fff; border: 1px solid #d9e1ef; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e6ebf3; vertical-align: top; }
+    th { background: #eef3fa; }
+    code { background: #edf2f7; padding: 2px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Vibe Audit Scorecard</h1>
+      <p>{{ report.url }}</p>
+      <div class="score">{{ report.score }}/100 {{ report.grade }}</div>
+    </header>
+    <table>
+      <thead><tr><th>Check</th><th>Severity</th><th>Finding</th><th>Remediation</th></tr></thead>
+      <tbody>
+      {% for finding in report.findings %}
+        <tr>
+          <td><code>{{ finding.id }}</code></td>
+          <td>{{ finding.severity }}</td>
+          <td>{{ finding.title }}<br><small>{{ finding.evidence }}</small></td>
+          <td>{{ finding.remediation }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No issues found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
