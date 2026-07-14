@@ -1,0 +1,4 @@
+services:
+  vibe-audit:
+    build: .
+    command: ["version"]

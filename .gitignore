@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+vibe-audit-report.json
+vibe-audit-report.html
+AGENTS-fix-plan.md
+badge.svg

@@ -1,0 +1,16 @@
+name: "Vibe Audit Scan"
+description: "Scan a deployed URL and fail below a configured score."
+inputs:
+  url:
+    description: "URL to scan"
+    required: true
+  fail-under:
+    description: "Minimum passing score"
+    required: false
+    default: "70"
+runs:
+  using: "composite"
+  steps:
+    - uses: astral-sh/setup-uv@v4
+    - run: uvx vibe-audit scan "${{ inputs.url }}" --fail-under "${{ inputs.fail-under }}"
+      shell: bash
